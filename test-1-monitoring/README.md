@@ -1,4 +1,4 @@
-# Test 1 — Monitoring Stack
+# Test 1 Monitoring Stack
 
 ## Environment
 
@@ -9,7 +9,7 @@
 
 
 
-## Part A — Tool Selection & Justification
+## Part A Tool Selection & Justification
 
 ### Logging Stack: Promtail + Loki + Grafana
 
@@ -21,7 +21,7 @@
 
 **Why Loki over EFK (Elasticsearch + Fluentd + Kibana):**
 
-Loki indexes only metadata labels rather than full log content, making it significantly lighter on resources — important in a cost-conscious AKS environment. It also uses the same Grafana instance as Prometheus, meaning the team maintains one UI for both logs and metrics rather than two separate systems (Grafana + Kibana). For a small-to-medium cluster, Loki's operational overhead is considerably lower than Elasticsearch.
+Loki indexes only metadata labels rather than full log content, making it significantly lighter on resources important in a cost-conscious AKS environment. It also uses the same Grafana instance as Prometheus, meaning the team maintains one UI for both logs and metrics rather than two separate systems (Grafana + Kibana). For a small-to-medium cluster, Loki's operational overhead is considerably lower than Elasticsearch.
 
 In a production AKS setup, I would use the standalone Loki Helm chart with Azure Blob Storage as the backend rather than filesystem storage, and deploy Promtail as a DaemonSet for log collection. The `loki-stack` chart used here is deprecated but functional for a lab environment.
 
@@ -33,7 +33,7 @@ Prometheus is the de facto standard for Kubernetes metrics. The `kube-prometheus
 
 
 
-## Part B — Setup
+## Part B Setup
 
 ### Prerequisites
 - Docker Desktop with WSL2
@@ -89,33 +89,33 @@ kubectl create deployment failing-app --image=busybox --replicas=1 -n demo -- sh
 
 
 
-## Part C — Dashboards
+## Part C Dashboards
 
-### Dashboard 1 — Cluster Health Overview
+### Dashboard 1 Cluster Health Overview
 Shows CPU usage by namespace, memory usage by namespace, total running pod count, and failed pod count. Failed pods panel turns red when count exceeds zero.
 
-### Dashboard 2 — Application Logs
+### Dashboard 2 Application Logs
 Shows all pod logs queryable via a Pod dropdown variable. Includes an error log count over time panel filtering for `error`, `failed`, and `exception` log lines.
 
-### Dashboard 3 — On-Call: Pod Restart Tracker
+### Dashboard 3 On-Call: Pod Restart Tracker
 Built for on-call engineers. Shows pod restart counts, current CrashLoopBackOff pod count, container restart rate over time, and pod status distribution as a pie chart.
 
-**Why this dashboard:** An on-call engineer's first question during an incident is what is crashing and how often. A spike in restart rate often precedes a full CrashLoopBackOff by several minutes — catching it early gives the engineer a head start before the situation escalates.
+**Why this dashboard:** An on-call engineer's first question during an incident is what is crashing and how often. A spike in restart rate often precedes a full CrashLoopBackOff by several minutes catching it early gives the engineer a head start before the situation escalates.
 
 
 ## Alerts
 
-### Alert 1 — Pod CrashLoopBackOff Detected
+### Alert 1 Pod CrashLoopBackOff Detected
 - **Query:** `count(kube_pod_container_status_waiting_reason{reason="CrashLoopBackOff"}) > 0`
 - **Pending period:** 5 minutes
 - **Severity:** critical
 
-### Alert 2 — Node CPU High
+### Alert 2 Node CPU High
 - **Query:** `(1 - avg(rate(node_cpu_seconds_total{mode="idle"}[2m])) by (instance)) * 100 > 80`
 - **Pending period:** 3 minutes
 - **Severity:** warning
 
-### Alert 3 — High Pod Restart Rate
+### Alert 3 High Pod Restart Rate
 - **Query:** `sum(rate(kube_pod_container_status_restarts_total[5m])) by (pod) > 0.1`
 - **Pending period:** 2 minutes
 - **Severity:** warning
@@ -145,5 +145,5 @@ Built for on-call engineers. Shows pod restart counts, current CrashLoopBackOff 
 
 ## Known Limitations
 
-- The new Loki Helm chart exposes only `pod`, `service_name`, and `stream` labels — the `namespace` label is not available without additional Promtail configuration. Dashboard 2 filters by pod only. In production this would be resolved by deploying Promtail as a standalone DaemonSet with explicit namespace relabeling rules.
+- The new Loki Helm chart exposes only `pod`, `service_name`, and `stream` labels the `namespace` label is not available without additional Promtail configuration. Dashboard 2 filters by pod only. In production this would be resolved by deploying Promtail as a standalone DaemonSet with explicit namespace relabeling rules.
 - The error log count panel shows no data because the demo workloads do not emit lines containing "error" or "failed". The query and panel are correctly configured and would show data with real application logs.
