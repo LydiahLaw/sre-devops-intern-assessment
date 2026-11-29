@@ -1,4 +1,4 @@
-# SRE / DevOps Intern — Take-Home Technical Assessment
+# SRE / DevOps Intern - Take-Home Technical Assessment
 
 **Candidate:** Lydiah Nganga
 **GitHub:** [LydiahLaw](https://github.com/LydiahLaw)
@@ -8,13 +8,13 @@
 
 | Folder | Contents |
 |---|---|
-| `test-1-monitoring/` | Monitoring stack — Prometheus, Loki, Grafana on Kubernetes |
-| `test-2-automation/` | Infrastructure automation — Terraform + Ansible on AWS |
+| `test-1-monitoring/` | Monitoring stack - Prometheus, Loki, Grafana on Kubernetes |
+| `test-2-automation/` | Infrastructure automation - Terraform + Ansible on AWS |
 | `test-3-troubleshooting/` | Troubleshooting scenario answers |
 
 
 
-## Test 1 — Monitoring Stack
+## Test 1 - Monitoring Stack
 
 Deployed a full observability stack on a local Kubernetes cluster (kind) simulating AKS:
 
@@ -27,7 +27,7 @@ See [test-1-monitoring/README.md](test-1-monitoring/README.md) for full details.
 
 
 
-## Test 2 — Infrastructure Automation
+## Test 2 - Infrastructure Automation
 
 Provisioned a two-tier network architecture on AWS using Terraform modules + Ansible:
 
